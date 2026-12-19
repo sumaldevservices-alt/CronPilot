@@ -1,0 +1,13 @@
+services:
+  cronpilot:
+    build: .
+    environment:
+      CRONPILOT_CONFIG: /etc/cronpilot/cronpilot.json
+      CRONPILOT_DB: /data/cronpilot-history.sqlite3
+    volumes:
+      - ./cronpilot.json:/etc/cronpilot/cronpilot.json:ro
+      - cronpilot-data:/data
+    restart: unless-stopped
+
+volumes:
+  cronpilot-data:
